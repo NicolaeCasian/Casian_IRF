@@ -17,7 +17,10 @@
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--header-h) + 12px); }
+a, button, summary, input, select, textarea { touch-action: manipulation; -webkit-tap-highlight-color: rgba(243,156,18,0.2); }
+h1, h2, h3 { text-wrap: balance; }
+p { text-wrap: pretty; }
 body {
   font-family: var(--body);
   color: var(--text);
