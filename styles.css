@@ -625,3 +625,60 @@ body .cc-bar button { border-radius: var(--radius); font-family: var(--display);
 .h-svc a:hover .h-svc-name, .h-svc a:focus-visible .h-svc-name { text-decoration-color: var(--accent); }
 .h-svc img { transition: opacity 0.2s ease; }
 .h-svc a:hover img { opacity: 0.85; }
+
+/* =====================================================================
+   Service pages: split compositions instead of centred heading + boxes
+   ===================================================================== */
+/* "Why choose" sections: sticky heading left, ruled 2-column list right */
+main section:not(.page-intro):not(.alt) > .container:has(> .grid > .tile) {
+  display: grid; grid-template-columns: 4fr 8fr; gap: clamp(40px, 7vw, 112px); align-items: start;
+}
+main section:not(.page-intro):not(.alt) > .container:has(> .grid > .tile) > h2 { position: sticky; top: calc(var(--header-h) + 48px); }
+main section:not(.page-intro):not(.alt) > .container > .grid:has(> .tile) { grid-template-columns: 1fr 1fr; margin-top: 0 !important; border-bottom: 1px solid var(--rule); }
+main section:not(.page-intro):not(.alt) .tile:nth-child(-n+2) { border-top: 2px solid var(--navy-dark); }
+
+/* "Where we install" sections: dark band, three columns with hairlines */
+main section.alt:has(.tile) { background: var(--navy-dark); color: #fff; }
+main section.alt:has(.tile) h2, main section.alt:has(.tile) h3 { color: #fff; }
+main section.alt:has(.tile) .grid { margin-top: 3rem !important; gap: 0; grid-template-columns: repeat(3, 1fr); border-left: 1px solid rgba(255,255,255,0.14); }
+main section.alt:has(.tile) .tile { border-top: 1px solid rgba(255,255,255,0.14); border-right: 1px solid rgba(255,255,255,0.14); padding: 32px 32px 36px; }
+main section.alt:has(.tile) .tile:nth-last-child(-n+3) { border-bottom: 1px solid rgba(255,255,255,0.14); }
+main section.alt:has(.tile) .tile p { color: #aab5bf; }
+main section.alt:has(.tile) .tile i { color: var(--accent); }
+
+/* Long-form copy and FAQ: heading in the left column, content on the right */
+.container.prose, .faq > .container { max-width: 1240px; display: grid; grid-template-columns: 4fr 8fr; gap: 0 clamp(40px, 7vw, 112px); align-items: start; }
+.container.prose > h2, .faq > .container > h2 { grid-column: 1; grid-row: 1 / span 20; margin-top: 0; }
+.container.prose > p, .faq > .container > details { grid-column: 2; }
+.container.prose > p:first-of-type { font-family: var(--display); font-weight: 600; font-size: clamp(1.5rem, 2.2vw, 1.9rem); line-height: 1.3; color: var(--navy-dark); margin-bottom: 1.2em; }
+.container.prose > p:first-of-type::first-line { font-weight: inherit; }
+.faq > .container > details:first-of-type { border-top: 2px solid var(--navy-dark); }
+.faq h2 { margin-bottom: 0.45em; }
+
+/* Related services: photo cards with the title set over the image, whole card clickable */
+.card { position: relative; overflow: hidden; background: var(--navy-dark); }
+.card-img { aspect-ratio: 4 / 5; transition: transform 0.6s ease, opacity 0.3s ease; opacity: 0.9; }
+.card-body { position: absolute; inset: auto 0 0 0; padding: 80px 28px 28px; background: linear-gradient(transparent, rgba(15,22,30,0.92) 45%); border: 0; }
+.card-body::before { color: var(--accent); }
+.card h3 { color: #fff; }
+.card-body p { color: #c9d1d8; margin-bottom: 1em; }
+.card-link { color: #fff; }
+.card-link::before { content: ""; position: absolute; inset: 0; }
+.card:hover .card-img { transform: scale(1.04); opacity: 1; filter: none; }
+.grid:has(.card) { gap: 8px !important; }
+
+@media (max-width: 900px) {
+  main section:not(.page-intro):not(.alt) > .container:has(> .grid > .tile),
+  .container.prose, .faq > .container { grid-template-columns: 1fr; }
+  main section:not(.page-intro):not(.alt) > .container:has(> .grid > .tile) > h2 { position: static; }
+  .container.prose > h2, .faq > .container > h2 { grid-row: auto; }
+  .container.prose > p, .faq > .container > details { grid-column: 1; }
+  main section.alt:has(.tile) .grid { grid-template-columns: 1fr; }
+  main section.alt:has(.tile) .tile:nth-last-child(-n+3) { border-bottom: 0; }
+  main section.alt:has(.tile) .tile:last-child { border-bottom: 1px solid rgba(255,255,255,0.14); }
+  .card-img { aspect-ratio: 4 / 3; }
+}
+@media (max-width: 620px) {
+  main section:not(.page-intro):not(.alt) > .container > .grid:has(> .tile) { grid-template-columns: 1fr; }
+  main section:not(.page-intro):not(.alt) .tile:nth-child(2) { border-top: 1px solid var(--rule); }
+}
