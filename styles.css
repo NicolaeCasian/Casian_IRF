@@ -57,7 +57,7 @@ p { margin-bottom: 1em; text-wrap: pretty; }
 /* Header */
 .site-header { position: fixed; top: 0; left: 0; right: 0; height: var(--header-h); background: var(--navy-dark); z-index: 1000; }
 .site-header .container { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-.logo img { height: 44px; width: auto; }
+.logo img { height: 58px; width: auto; }
 .main-nav ul { list-style: none; display: flex; align-items: center; gap: 4px; }
 .main-nav a { display: block; padding: 10px 14px; color: #d7dde3; text-decoration: none; font-weight: 500; font-size: 0.98rem; position: relative; }
 .main-nav a:hover, .main-nav a[aria-current="page"] { color: #fff; }
@@ -333,7 +333,7 @@ main section.alt:has(.tile) .tile i { color: var(--accent); }
 .site-footer li i { color: var(--accent); width: 18px; margin-right: 6px; }
 .site-footer a { color: #d5dbe0; text-decoration: none; }
 .site-footer a:hover { color: var(--accent); }
-.site-footer .logo img { height: 44px; }
+.site-footer .logo img { height: 72px; }
 .copyright { border-top: 1px solid rgba(255,255,255,0.1); margin-top: 64px; padding: 22px var(--gutter); font-size: 0.85rem; color: #8592a0; text-align: center; }
 
 /* Mobile call bar + WhatsApp */
@@ -353,7 +353,7 @@ body .cc-bar button { font-family: var(--font); font-weight: 600; border-radius:
   :root { --header-h: 64px; --lane-w: 4px; --lane-x: 6px; }
   body { font-size: 17px; padding-bottom: 64px; }
   section { padding: 64px 0; }
-  .logo img { height: 38px; }
+  .logo img { height: 46px; }
   .nav-toggle { display: block; }
   .header-actions .btn { display: none; }
   .main-nav { position: absolute; top: var(--header-h); left: 0; right: 0; background: var(--navy-dark); display: none; max-height: calc(100vh - var(--header-h)); overflow-y: auto; border-top: 1px solid rgba(255,255,255,0.08); }
